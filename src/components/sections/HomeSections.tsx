@@ -30,7 +30,7 @@ export function Hero() {
 }
 
 export function HomeSections() {
-  const nextShow = upcomingLiveEvents[0];
+  const featuredShow = upcomingLiveEvents[0];
   const orderedItems: NewsListItem[] = [
     ...upcomingLiveNews,
     ...otherNewsItems.slice().sort((a, b) => (b.date ?? "").localeCompare(a.date ?? "")),
@@ -47,7 +47,7 @@ export function HomeSections() {
 
       <section className={`${styles.section} ${styles.liveSection}`}>
         <SectionHeading index="02" title="LIVE" note="RAW / PRESENT / HERE" />
-        {nextShow ? <><LiveFeature event={nextShow} /><div className={styles.endLink}><EditorialLink href="/live">ALL LIVE INFORMATION</EditorialLink></div></> : <div className={`${styles.liveComposition} ${siteAssets.livePhoto ? styles.liveWithPhoto : ""}`}>
+        {featuredShow ? <><LiveFeature event={featuredShow} /><div className={styles.endLink}><EditorialLink href="/live">ALL LIVE INFORMATION</EditorialLink></div></> : <div className={`${styles.liveComposition} ${siteAssets.livePhoto ? styles.liveWithPhoto : ""}`}>
           {siteAssets.livePhoto && <Image className={styles.livePhoto} src={siteAssets.livePhoto.src} alt="Visageのライブ風景" fill sizes="100vw" style={{ objectPosition: siteAssets.livePhoto.objectPosition ?? "center" }} />}
           <p className={styles.liveWhisper}>A BAND MADE<br />FOR THE MOMENT.</p>
           <div className={styles.liveInfo}><span>NEXT SHOW</span><p>公演情報は<br />現在ありません。</p><EditorialLink href="/live">LIVE INFORMATION</EditorialLink></div>

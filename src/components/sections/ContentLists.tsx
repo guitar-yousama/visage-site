@@ -20,8 +20,9 @@ export function ReleaseList({ releases }: { releases: Release[] }) {
 
 export function LiveList({ events }: { events: LiveEvent[] }) {
   if (!events.length) return <EmptyState>現在お知らせできる公演情報はありません。</EmptyState>;
-  const upcoming = events.filter((event) => !event.archived).sort((a, b) => a.date.localeCompare(b.date));
-  const archive = events.filter((event) => event.archived).sort((a, b) => b.date.localeCompare(a.date));
+  const ordered = [...events].sort((a, b) => b.date.localeCompare(a.date));
+  const upcoming = ordered.filter((event) => !event.archived);
+  const archive = ordered.filter((event) => event.archived);
   return <>
     {upcoming.length > 0 && <section className={styles.eventGroup}><h2>UPCOMING</h2>{upcoming.map((event) => <LiveFeature event={event} key={event.slug} />)}</section>}
     {archive.length > 0 && <section className={`${styles.eventGroup} ${styles.archiveGroup}`}><h2>ARCHIVE</h2>{archive.map((event) => <article className={styles.event} key={event.slug}><time>{event.date}</time><div><strong>{event.eventName}</strong><p>{event.venue}</p>{event.archiveNote && <p>{event.archiveNote}</p>}</div></article>)}</section>}

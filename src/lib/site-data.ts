@@ -164,7 +164,7 @@ export const newsItems: NewsItem[] = [
 
 export const upcomingLiveEvents = liveEvents
   .filter((event) => !event.archived)
-  .sort((a, b) => a.date.localeCompare(b.date));
+  .sort((a, b) => b.date.localeCompare(a.date));
 
 export type NewsListItem = NewsItem & { href?: string; dateLabel?: string };
 
