@@ -69,7 +69,7 @@ const markTheCulture = {
   date: "2027-02-06",
   dateLabel: "2027.02.06 Sat",
   eventName: "異端者の夕べ Mark the culture!! Type94",
-  description: "E.O.S.Records Presents\n\n出演：SILENT LILITH（熊本） / THE SNUB NOSE（鹿児島） / SIRENE（東京） / Visage（熊本） / TENPRA（鹿児島） / Pulowzilla（鹿児島）",
+  description: "E.O.S.Records Presents\n\n出演：Visage（熊本） / Pulowzilla（鹿児島） / SILENT LILITH（熊本） / THE SNUB NOSE（鹿児島） / SIRENE（東京） / TENPRA（鹿児島）",
   venue: "CAPARVO SRHALL",
   openingTime: "16:00",
   startTime: "16:30",
