@@ -102,10 +102,10 @@ export const liveEvents: LiveEvent[] = [
   },
 ];
 export const videos: Video[] = [
+  { slug: "eix8eneujo4", videoId: "eIX8eNEuJo4", youtubeUrl: "https://www.youtube.com/watch?v=eIX8eNEuJo4", thumbnail: "https://i.ytimg.com/vi/eIX8eNEuJo4/hqdefault.jpg" },
   { slug: "hftteg0nd7k", videoId: "HFtTEG0Nd7k", youtubeUrl: "https://www.youtube.com/watch?v=HFtTEG0Nd7k", thumbnail: "https://i.ytimg.com/vi/HFtTEG0Nd7k/hqdefault.jpg" },
   { slug: "wjckwpbp14", videoId: "WjCkWPbpB14", youtubeUrl: "https://www.youtube.com/watch?v=WjCkWPbpB14", thumbnail: "https://i.ytimg.com/vi/WjCkWPbpB14/hqdefault.jpg" },
   { slug: "d5gfsbykegw", videoId: "D5gfSBYKeGw", youtubeUrl: "https://www.youtube.com/watch?v=D5gfSBYKeGw", thumbnail: "https://i.ytimg.com/vi/D5gfSBYKeGw/hqdefault.jpg" },
-  { slug: "eix8eneujo4", videoId: "eIX8eNEuJo4", youtubeUrl: "https://www.youtube.com/watch?v=eIX8eNEuJo4", thumbnail: "https://i.ytimg.com/vi/eIX8eNEuJo4/hqdefault.jpg" },
 ];
 export const newsItems: NewsItem[] = [
   {
