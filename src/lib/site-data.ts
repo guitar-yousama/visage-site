@@ -162,6 +162,30 @@ export const newsItems: NewsItem[] = [
   },
 ];
 
+export const upcomingLiveEvents = liveEvents
+  .filter((event) => !event.archived)
+  .sort((a, b) => a.date.localeCompare(b.date));
+
+export type NewsListItem = NewsItem & { href?: string; dateLabel?: string };
+
+export const upcomingLiveNews: NewsListItem[] = upcomingLiveEvents.map((event) => {
+  const article = newsItems.find((item) => event.eventId && item.eventId === event.eventId);
+  return {
+    ...article,
+    slug: article?.slug ?? event.slug,
+    category: "LIVE",
+    title: article?.title ?? event.eventName,
+    body: article?.body ?? event.description ?? "",
+    date: event.date,
+    dateLabel: event.dateLabel ?? event.date,
+    href: article ? `/news/${article.slug}` : "/live",
+  };
+});
+
+export const otherNewsItems = newsItems.filter(
+  (item) => !upcomingLiveNews.some((notice) => notice.slug === item.slug),
+);
+
 export type Release = {
   slug: string;
   title: string;

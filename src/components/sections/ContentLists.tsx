@@ -2,7 +2,7 @@ import Image from "next/image";
 import { performanceId } from "@/lib/tickets/catalogue";
 import { ReservationLink } from "@/components/tickets/ReservationLink";
 import Link from "next/link";
-import type { LiveEvent, NewsItem, Release, Video } from "@/lib/site-data";
+import type { LiveEvent, NewsListItem, Release, Video } from "@/lib/site-data";
 import { EmptyState } from "@/components/ui/Editorial";
 import styles from "./content-lists.module.css";
 
@@ -56,7 +56,7 @@ export function VideoList({ videos }: { videos: Video[] }) {
   </article>)}</div>;
 }
 
-export function NewsList({ items }: { items: (NewsItem & { href?: string; dateLabel?: string })[] }) {
+export function NewsList({ items }: { items: NewsListItem[] }) {
   if (!items.length) return <EmptyState>新しいお知らせはありません。</EmptyState>;
   return <div className={styles.news}>{items.map((item, index) => <div key={item.slug} data-reveal style={{ "--reveal-delay": `${(index % 3) * 100}ms` } as React.CSSProperties}><Link className={`${styles.newsRow} ${item.date ? "" : styles.newsNoDate}`} href={item.href ?? `/news/${item.slug}`}>{item.date && <time dateTime={item.date.replaceAll(".", "-")}>{item.dateLabel ?? item.date}</time>}<span>{item.category}</span><strong>{item.title}</strong><i aria-hidden="true">↗</i></Link>{item.externalUrl && <a className={styles.externalNewsLink} href={item.externalUrl} target="_blank" rel="noopener noreferrer">READ INTERVIEW <span aria-hidden="true">↗</span><span className="sr-only">（新しいタブで開く）</span></a>}</div>)}</div>;
 }

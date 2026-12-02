@@ -5,7 +5,7 @@ import { NovelIntro } from "./NovelIntro";
 import Link from "next/link";
 import Image from "next/image";
 import type { CSSProperties } from "react";
-import { liveEvents, newsItems, profileCopy, releases, siteAssets, socialLinks, videos } from "@/lib/site-data";
+import { otherNewsItems, profileCopy, releases, siteAssets, socialLinks, upcomingLiveEvents, upcomingLiveNews, videos, type NewsListItem } from "@/lib/site-data";
 import { EditorialLink, EmptyState, SectionHeading } from "@/components/ui/Editorial";
 import { LiveFeature, VideoList } from "@/components/sections/ContentLists";
 import { HeroMotion } from "./HeroMotion";
@@ -30,17 +30,18 @@ export function Hero() {
 }
 
 export function HomeSections() {
-  const nextShow = liveEvents.filter((event) => !event.archived).sort((a, b) => a.date.localeCompare(b.date))[0];
-  const latestItems = [
-    ...newsItems.map((item) => ({ date: item.date?.replaceAll(".", "-") ?? "", displayDate: item.date, category: item.category, title: item.title, href: `/news/${item.slug}` })),
-    ...liveEvents.filter((event) => !event.archived && !newsItems.some((item) => event.eventId && item.eventId === event.eventId)).map((event) => ({ date: event.date, displayDate: event.dateLabel ?? event.date, category: "LIVE", title: event.eventName, href: "/live" })),
-  ].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 3);
+  const nextShow = upcomingLiveEvents[0];
+  const orderedItems: NewsListItem[] = [
+    ...upcomingLiveNews,
+    ...otherNewsItems.slice().sort((a, b) => (b.date ?? "").localeCompare(a.date ?? "")),
+  ];
+  const latestItems = orderedItems.slice(0, 3);
 
   return (
     <>
       <section className={styles.section} id="latest">
         <SectionHeading index="01" title="LATEST" note="NEWS / LIVE / INFO" />
-        {latestItems.length ? latestItems.map((item, index) => <Link className={`${styles.newsRow} ${item.displayDate ? "" : styles.newsRowNoDate}`} key={`${item.category}-${item.date}-${item.title}`} href={item.href} data-reveal style={{ "--reveal-delay": `${index * 110}ms` } as CSSProperties}>{item.displayDate && <time>{item.displayDate}</time>}<span>{item.category}</span><strong>{item.title}</strong><i aria-hidden="true">↗</i></Link>) : <EmptyState>最新のお知らせはありません。</EmptyState>}
+        {latestItems.length ? latestItems.map((item, index) => <Link className={`${styles.newsRow} ${item.date ? "" : styles.newsRowNoDate}`} key={item.slug} href={item.href ?? `/news/${item.slug}`} data-reveal style={{ "--reveal-delay": `${index * 110}ms` } as CSSProperties}>{item.date && <time dateTime={item.date.replaceAll(".", "-")}>{item.dateLabel ?? item.date}</time>}<span>{item.category}</span><strong>{item.title}</strong><i aria-hidden="true">↗</i></Link>) : <EmptyState>最新のお知らせはありません。</EmptyState>}
         <div className={styles.endLink}><EditorialLink href="/news">ALL NEWS</EditorialLink></div>
       </section>
 
