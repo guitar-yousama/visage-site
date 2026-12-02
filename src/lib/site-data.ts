@@ -51,6 +51,17 @@ export const socialLinks = [
 
 // Keep releases empty until official information is provided.
 export const releases: Release[] = [];
+const kumamotoDjango = {
+  eventId: "188c1982-d6a6-4180-ad09-9c15420e688d",
+  slug: "kumamoto-django-20270116",
+  reservationMode: "none",
+  date: "2027-01-16",
+  dateLabel: "2027.01.16 Sat",
+  eventName: "熊本Django公演",
+  description: "公演の詳細は未定です。",
+  venue: "熊本Django",
+} satisfies LiveEvent;
+
 const markTheCulture = {
   eventId: "151fc4f5-8dec-49c1-99e5-c7e2e842be86",
   slug: "mark-the-culture-type94",
@@ -68,6 +79,7 @@ const markTheCulture = {
 } satisfies LiveEvent;
 
 export const liveEvents: LiveEvent[] = [
+  kumamotoDjango,
   markTheCulture,
   {
     eventId: "38001475-2b0f-884f-a241-f7122ec9a2c5",
@@ -95,6 +107,14 @@ export const videos: Video[] = [
   { slug: "d5gfsbykegw", videoId: "D5gfSBYKeGw", youtubeUrl: "https://www.youtube.com/watch?v=D5gfSBYKeGw", thumbnail: "https://i.ytimg.com/vi/D5gfSBYKeGw/hqdefault.jpg" },
 ];
 export const newsItems: NewsItem[] = [
+  {
+    eventId: kumamotoDjango.eventId,
+    slug: kumamotoDjango.slug,
+    date: "2026.12.02",
+    category: "LIVE",
+    title: `${kumamotoDjango.eventName} 出演決定`,
+    body: `2027年1月16日（土）、${kumamotoDjango.venue}にVisageが出演します。\n\n${kumamotoDjango.description}`,
+  },
   {
     eventId: markTheCulture.eventId,
     slug: markTheCulture.slug,
