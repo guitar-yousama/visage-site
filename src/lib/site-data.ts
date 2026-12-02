@@ -51,7 +51,24 @@ export const socialLinks = [
 
 // Keep releases empty until official information is provided.
 export const releases: Release[] = [];
+const markTheCulture = {
+  eventId: "151fc4f5-8dec-49c1-99e5-c7e2e842be86",
+  slug: "mark-the-culture-type94",
+  reservationMode: "internal",
+  date: "2027-02-06",
+  dateLabel: "2027.02.06 Sat",
+  eventName: "異端者の夕べ Mark the culture!! Type94",
+  description: "E.O.S.Records Presents\n\n出演：SILENT LILITH（熊本） / THE SNUB NOSE（鹿児島） / SIRENE（東京） / Visage（熊本） / TENPRA（鹿児島） / Pulowzilla（鹿児島）",
+  venue: "CAPARVO SRHALL",
+  openingTime: "16:00",
+  startTime: "16:30",
+  admission: "前売 ¥2,500 / 当日 ¥3,000 / 高校生以下 ¥1,000（要学生証提示）",
+  drinkCharge: "いずれも別途1ドリンク",
+  poster: "/assets/images/live/20270206-mark-the-culture-type94.jpg",
+} satisfies LiveEvent;
+
 export const liveEvents: LiveEvent[] = [
+  markTheCulture,
   {
     eventId: "38001475-2b0f-884f-a241-f7122ec9a2c5",
     slug: "visage-vs-gheme-eclipse",
@@ -78,6 +95,19 @@ export const videos: Video[] = [
   { slug: "d5gfsbykegw", videoId: "D5gfSBYKeGw", youtubeUrl: "https://www.youtube.com/watch?v=D5gfSBYKeGw", thumbnail: "https://i.ytimg.com/vi/D5gfSBYKeGw/hqdefault.jpg" },
 ];
 export const newsItems: NewsItem[] = [
+  {
+    eventId: markTheCulture.eventId,
+    slug: markTheCulture.slug,
+    date: "2026.12.02",
+    category: "LIVE",
+    title: `${markTheCulture.eventName} 出演決定`,
+    image: markTheCulture.poster,
+    imageWidth: 2480,
+    imageHeight: 3508,
+    imageAlt: `${markTheCulture.eventName} 公演フライヤー`,
+    body: `2027年2月6日（土）、鹿児島の${markTheCulture.venue}で開催される「${markTheCulture.eventName}」にVisageが出演します。\n\n${markTheCulture.description}\n\n会場：${markTheCulture.venue}\n〒892-0842 鹿児島県鹿児島市東千石町3-41\nOPEN ${markTheCulture.openingTime} / START ${markTheCulture.startTime}\n${markTheCulture.admission}\n${markTheCulture.drinkCharge}\n\nお問い合わせ：CAPARVO 099-227-0337\n主催者チケット予約：eosrecords.info@gmail.com`,
+    bodyLink: { text: "eosrecords.info@gmail.com", href: "mailto:eosrecords.info@gmail.com" },
+  },
   {
     slug: "eclipse-live-finished-thanks",
     date: "2026.11.07",
@@ -146,4 +176,4 @@ export type LiveEvent = {
 };
 
 export type Video = { slug: string; videoId: string; youtubeUrl: string; thumbnail: string; title?: string; date?: string };
-export type NewsItem = { eventId?: string; slug: string; date?: string; category: string; title: string; body: string; image?: string; externalUrl?: string; bodyLink?: { text: string; href: string }; seoDescription?: string };
+export type NewsItem = { eventId?: string; slug: string; date?: string; category: string; title: string; body: string; image?: string; imageWidth?: number; imageHeight?: number; imageAlt?: string; externalUrl?: string; bodyLink?: { text: string; href: string }; seoDescription?: string };
