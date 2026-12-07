@@ -57,9 +57,13 @@ const kumamotoDjango = {
   reservationMode: "none",
   date: "2027-01-16",
   dateLabel: "2027.01.16 Sat",
-  eventName: "熊本Django公演",
-  description: "公演の詳細は未定です。",
+  eventName: "Mash-UP",
+  description: "出演：Visage / abu sir / トカレフ侍 / DETH LA BEAU DE MODE（北九州）",
   venue: "熊本Django",
+  openingTime: "18:30",
+  startTime: "19:00",
+  admission: "前売 ¥2,200 / 当日 ¥2,500",
+  drinkCharge: "別途ドリンク代 ¥700",
 } satisfies LiveEvent;
 
 const markTheCulture = {
@@ -113,8 +117,13 @@ export const newsItems: NewsItem[] = [
     slug: kumamotoDjango.slug,
     date: "2026.12.02",
     category: "LIVE",
-    title: `${kumamotoDjango.eventName} 出演決定`,
-    body: `2027年1月16日（土）、${kumamotoDjango.venue}にVisageが出演します。\n\n${kumamotoDjango.description}`,
+    title: `熊本Django「${kumamotoDjango.eventName}」出演決定`,
+    image: "/assets/images/live/20270116-mash-up.jpg",
+    imageWidth: 1522,
+    imageHeight: 1076,
+    imageAlt: "熊本Django「Mash-UP」公演フライヤー",
+    body: `2027年1月16日（土）、${kumamotoDjango.venue}で開催される「${kumamotoDjango.eventName}」にVisageが出演します。\n\n${kumamotoDjango.description}\n\n会場：${kumamotoDjango.venue}\n熊本市中央区新市街1-36 サンライトビルBF\nOPEN ${kumamotoDjango.openingTime} / START ${kumamotoDjango.startTime}\n${kumamotoDjango.admission}\n${kumamotoDjango.drinkCharge}\n\n配信チケット ¥2,200（ツイキャスで購入）\n\n会場へのお問い合わせ\nTEL：096-355-6960\nメール：mail@k-django.jp`,
+    bodyLink: { text: "ツイキャスで購入", href: "https://premier.twitcasting.tv/djangokumamoto/shopcart/467408" },
   },
   {
     eventId: markTheCulture.eventId,
