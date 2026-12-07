@@ -54,7 +54,7 @@ export const releases: Release[] = [];
 const kumamotoDjango = {
   eventId: "188c1982-d6a6-4180-ad09-9c15420e688d",
   slug: "kumamoto-django-20270116",
-  reservationMode: "none",
+  reservationMode: "internal",
   date: "2027-01-16",
   dateLabel: "2027.01.16 Sat",
   eventName: "Mash-UP",
@@ -79,7 +79,9 @@ const markTheCulture = {
   startTime: "16:30",
   admission: "前売 ¥2,500 / 当日 ¥3,000 / 高校生以下 ¥1,000（要学生証提示）",
   drinkCharge: "いずれも別途1ドリンク",
-  poster: "/assets/images/live/20270206-mark-the-culture-type94.jpg",
+  poster: "/assets/images/live/20270206-mark-the-culture-type94-v2.jpg",
+  posterWidth: 2681,
+  posterHeight: 3709,
 } satisfies LiveEvent;
 
 export const liveEvents: LiveEvent[] = [
@@ -132,8 +134,8 @@ export const newsItems: NewsItem[] = [
     category: "LIVE",
     title: `${markTheCulture.eventName} 出演決定`,
     image: markTheCulture.poster,
-    imageWidth: 2480,
-    imageHeight: 3508,
+    imageWidth: markTheCulture.posterWidth,
+    imageHeight: markTheCulture.posterHeight,
     imageAlt: `${markTheCulture.eventName} 公演フライヤー`,
     body: `2027年2月6日（土）、鹿児島の${markTheCulture.venue}で開催される「${markTheCulture.eventName}」にVisageが出演します。\n\n${markTheCulture.description}\n\n会場：${markTheCulture.venue}\n〒892-0842 鹿児島県鹿児島市東千石町3-41\nOPEN ${markTheCulture.openingTime} / START ${markTheCulture.startTime}\n${markTheCulture.admission}\n${markTheCulture.drinkCharge}\n\nお問い合わせ：CAPARVO 099-227-0337\n主催者チケット予約：eosrecords.info@gmail.com`,
     bodyLink: { text: "eosrecords.info@gmail.com", href: "mailto:eosrecords.info@gmail.com" },
@@ -221,6 +223,8 @@ export type LiveEvent = {
   admission?: string;
   drinkCharge?: string;
   poster?: string;
+  posterWidth?: number;
+  posterHeight?: number;
   openingTime?: string;
   startTime?: string;
   ticketUrl?: string;

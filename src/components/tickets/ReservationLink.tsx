@@ -46,13 +46,14 @@ export function ReservationLink({
       clearInterval(tick);
     };
   }, [eventId]);
-  if (!event || event.id !== eventId) return fallback ?? null;
-  const state = eventState(event, now);
+  if (!eventId) return fallback ?? null;
+  const state = event?.id === eventId ? eventState(event, now) : null;
+  if (!state && fallback) return fallback;
   return (
     <div className={className}>
-      <p>{state.label}</p>
-      <Link href={`/tickets/${event.id}`}>
-        チケットを申し込む <span aria-hidden="true">↗</span>
+      <p>{state?.label ?? "受付準備中"}</p>
+      <Link href={`/tickets/${eventId}`}>
+        来場チケット予約 <span aria-hidden="true">↗</span>
       </Link>
     </div>
   );

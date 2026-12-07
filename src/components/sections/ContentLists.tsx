@@ -32,7 +32,7 @@ export function LiveList({ events }: { events: LiveEvent[] }) {
 export function LiveFeature({ event }: { event: LiveEvent }) {
   const externalReservation = event.ticketUrl && <div className={styles.ticketBlock} data-reveal style={{ "--reveal-delay": "420ms" } as React.CSSProperties}><p>{event.ticketNote ?? "チケット予約は下記リンクより。"}</p><a href={event.ticketUrl} target="_blank" rel="noopener noreferrer">TICKET RESERVATION <span aria-hidden="true">↗</span><span className="sr-only">（新しいタブで開く）</span></a></div>;
   return <article className={styles.liveFeature}>
-    {event.poster && <Image className={styles.eventPoster} src={event.poster} alt={`${event.eventName} 公演フライヤー`} width={800} height={1132} sizes="(max-width: 700px) 100vw, (max-width: 1000px) 42vw, 520px" data-reveal="photo" />}
+    {event.poster && <Image className={styles.eventPoster} src={event.poster} alt={`${event.eventName} 公演フライヤー`} width={event.posterWidth ?? 800} height={event.posterHeight ?? 1132} sizes="(max-width: 700px) 100vw, (max-width: 1000px) 42vw, 520px" data-reveal="photo" />}
     <div className={styles.liveDetails} data-reveal style={{ "--reveal-delay": "100ms" } as React.CSSProperties}>
       <p className={styles.liveEyebrow} data-reveal style={{ "--reveal-delay": "100ms" } as React.CSSProperties}>VISAGE / LIVE</p>
       <h3 className={styles.liveTitle} data-reveal style={{ "--reveal-delay": "180ms" } as React.CSSProperties}>{event.eventName}</h3>
