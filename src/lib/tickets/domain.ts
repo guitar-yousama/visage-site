@@ -1,4 +1,6 @@
 export const CONSENT_VERSION = "2026-10-20-v1";
+export const AFTER_PARTY_EVENT_ID = "151fc4f5-8dec-49c1-99e5-c7e2e842be86";
+export const AFTER_PARTY_NOTES_LIMIT = 1950;
 export const CONSENT_TEXT =
   "入力いただいた情報は、本公演の申し込み管理とご連絡に使用します。";
 export const RECEIPT_NOTE =
@@ -185,12 +187,19 @@ export function reservationInput(value: unknown) {
     throw new TicketError(400, "個人情報の取り扱いへの同意が必要です。");
   if (!uuidPattern.test(String(v.eventId)))
     throw new TicketError(400, "公演を確認してください。");
+  const eventId = String(v.eventId);
+  const hasAfterParty = eventId.toLowerCase() === AFTER_PARTY_EVENT_ID;
+  const notes = text(v.notes ?? "", "備考", hasAfterParty ? AFTER_PARTY_NOTES_LIMIT : 2000, true);
+  if (hasAfterParty && v.afterParty !== "yes" && v.afterParty !== "no")
+    throw new TicketError(400, "アフターパーティーへの参加希望を選択してください。");
   return {
-    eventId: String(v.eventId),
+    eventId,
     name: text(v.name, "お名前", 100),
     email: email(v.email),
     quantity: integer(v.quantity, 1, 20),
-    notes: text(v.notes ?? "", "備考", 2000, true),
+    notes: hasAfterParty
+      ? [`アフターパーティー参加希望：${v.afterParty === "yes" ? "希望する" : "希望しない"}`, notes].filter(Boolean).join("\n")
+      : notes,
     consent: true,
   };
 }

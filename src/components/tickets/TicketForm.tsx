@@ -2,6 +2,8 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import {
+  AFTER_PARTY_EVENT_ID,
+  AFTER_PARTY_NOTES_LIMIT,
   CONSENT_TEXT,
   eventState,
   jst,
@@ -51,6 +53,7 @@ export function TicketForm({ eventId }: { eventId?: string }) {
     };
   }, []);
   const event = events.find((e) => e.id === eventId);
+  const hasAfterParty = eventId === AFTER_PARTY_EVENT_ID;
   const state = event ? eventState(event, clock) : null;
   useEffect(() => {
     if (!eventId) return;
@@ -87,6 +90,7 @@ export function TicketForm({ eventId }: { eventId?: string }) {
           email: form.get("email"),
           quantity: Number(form.get("quantity")),
           notes: form.get("notes"),
+          afterParty: form.get("afterParty"),
           consent: form.get("consent") === "on",
           website: form.get("website"),
           token,
@@ -235,9 +239,19 @@ export function TicketForm({ eventId }: { eventId?: string }) {
                   )}
                 </select>
               </label>
+              {hasAfterParty && (
+                <label>
+                  アフターパーティーへの参加希望 <small>必須</small>
+                  <select name="afterParty" defaultValue="" required>
+                    <option value="" disabled>選択してください</option>
+                    <option value="yes">希望する</option>
+                    <option value="no">希望しない</option>
+                  </select>
+                </label>
+              )}
               <label>
                 備考 <small>任意</small>
-                <textarea name="notes" maxLength={2000} rows={5} />
+                <textarea name="notes" maxLength={hasAfterParty ? AFTER_PARTY_NOTES_LIMIT : 2000} rows={5} />
               </label>
               <label className={styles.trap} aria-hidden="true">
                 Website

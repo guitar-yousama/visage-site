@@ -1,3 +1,5 @@
+import { AFTER_PARTY_EVENT_ID } from "./tickets/domain";
+
 export const siteNavigation = [
   { label: "MUSIC", href: "/music" },
   { label: "LIVE", href: "/live" },
@@ -67,7 +69,7 @@ const kumamotoDjango = {
 } satisfies LiveEvent;
 
 const markTheCulture = {
-  eventId: "151fc4f5-8dec-49c1-99e5-c7e2e842be86",
+  eventId: AFTER_PARTY_EVENT_ID,
   slug: "mark-the-culture-type94",
   reservationMode: "internal",
   date: "2027-02-06",
