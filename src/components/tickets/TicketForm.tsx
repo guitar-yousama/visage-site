@@ -241,9 +241,9 @@ export function TicketForm({ eventId }: { eventId?: string }) {
               </label>
               {hasAfterParty && (
                 <label>
-                  アフターパーティーへの参加希望 <small>必須</small>
-                  <select name="afterParty" defaultValue="" required>
-                    <option value="" disabled>選択してください</option>
+                  アフターパーティーへの参加希望 <small>任意</small>
+                  <select name="afterParty" defaultValue="">
+                    <option value="">未回答</option>
                     <option value="yes">希望する</option>
                     <option value="no">希望しない</option>
                   </select>

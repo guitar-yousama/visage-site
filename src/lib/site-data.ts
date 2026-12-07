@@ -139,8 +139,7 @@ export const newsItems: NewsItem[] = [
     imageWidth: markTheCulture.posterWidth,
     imageHeight: markTheCulture.posterHeight,
     imageAlt: `${markTheCulture.eventName} 公演フライヤー`,
-    body: `2027年2月6日（土）、鹿児島の${markTheCulture.venue}で開催される「${markTheCulture.eventName}」にVisageが出演します。\n\n${markTheCulture.description}\n\n会場：${markTheCulture.venue}\n〒892-0842 鹿児島県鹿児島市東千石町3-41\nOPEN ${markTheCulture.openingTime} / START ${markTheCulture.startTime}\n${markTheCulture.admission}\n${markTheCulture.drinkCharge}\n\nお問い合わせ：CAPARVO 099-227-0337\n主催者チケット予約：eosrecords.info@gmail.com`,
-    bodyLink: { text: "eosrecords.info@gmail.com", href: "mailto:eosrecords.info@gmail.com" },
+    body: `2027年2月6日（土）、鹿児島の${markTheCulture.venue}で開催される「${markTheCulture.eventName}」にVisageが出演します。\n\n${markTheCulture.description}\n\n会場：${markTheCulture.venue}\n〒892-0842 鹿児島県鹿児島市東千石町3-41\nOPEN ${markTheCulture.openingTime} / START ${markTheCulture.startTime}\n${markTheCulture.admission}\n${markTheCulture.drinkCharge}\n\nお問い合わせ：CAPARVO 099-227-0337`,
   },
   {
     slug: "eclipse-live-finished-thanks",

@@ -190,15 +190,16 @@ export function reservationInput(value: unknown) {
   const eventId = String(v.eventId);
   const hasAfterParty = eventId.toLowerCase() === AFTER_PARTY_EVENT_ID;
   const notes = text(v.notes ?? "", "備考", hasAfterParty ? AFTER_PARTY_NOTES_LIMIT : 2000, true);
-  if (hasAfterParty && v.afterParty !== "yes" && v.afterParty !== "no")
+  const afterParty = v.afterParty ?? "";
+  if (hasAfterParty && afterParty !== "" && afterParty !== "yes" && afterParty !== "no")
     throw new TicketError(400, "アフターパーティーへの参加希望を選択してください。");
   return {
     eventId,
     name: text(v.name, "お名前", 100),
     email: email(v.email),
     quantity: integer(v.quantity, 1, 20),
-    notes: hasAfterParty
-      ? [`アフターパーティー参加希望：${v.afterParty === "yes" ? "希望する" : "希望しない"}`, notes].filter(Boolean).join("\n")
+    notes: hasAfterParty && afterParty !== ""
+      ? [`アフターパーティー参加希望：${afterParty === "yes" ? "希望する" : "希望しない"}`, notes].filter(Boolean).join("\n")
       : notes,
     consent: true,
   };
