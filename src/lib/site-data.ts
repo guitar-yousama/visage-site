@@ -75,15 +75,15 @@ const markTheCulture = {
   date: "2027-02-06",
   dateLabel: "2027.02.06 Sat",
   eventName: "異端者の夕べ Mark the culture!! Type94",
-  description: "E.O.S.Records Presents\n\n出演：Visage（熊本） / Pulowzilla（鹿児島） / SILENT LILITH（熊本） / THE SNUB NOSE（鹿児島） / SIRENE（東京） / TENPRA（鹿児島）",
+  description: "E.O.S.Records Presents\n\n出演：Visage（熊本） / Pulowzillia（鹿児島） / SILENT LILITH（熊本） / THE SNUB NOSE（鹿児島） / SIRENE（東京） / TENPRA（鹿児島）",
   venue: "CAPARVO SRHALL",
   openingTime: "16:00",
   startTime: "16:30",
   admission: "前売 ¥2,500 / 当日 ¥3,000 / 高校生以下 ¥1,000（要学生証提示）",
   drinkCharge: "いずれも別途1ドリンク",
-  poster: "/assets/images/live/20270206-mark-the-culture-type94-v2.jpg",
-  posterWidth: 2681,
-  posterHeight: 3709,
+  poster: "/assets/images/live/20270206-mark-the-culture-type94-v3.jpg",
+  posterWidth: 2480,
+  posterHeight: 3508,
 } satisfies LiveEvent;
 
 export const liveEvents: LiveEvent[] = [
