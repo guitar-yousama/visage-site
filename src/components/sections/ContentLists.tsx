@@ -25,7 +25,7 @@ export function LiveList({ events }: { events: LiveEvent[] }) {
   const archive = ordered.filter((event) => event.archived);
   return <>
     {upcoming.length > 0 && <section className={styles.eventGroup}><h2>UPCOMING</h2>{upcoming.map((event) => <LiveFeature event={event} key={event.slug} />)}</section>}
-    {archive.length > 0 && <section className={`${styles.eventGroup} ${styles.archiveGroup}`}><h2>ARCHIVE</h2>{archive.map((event) => <article className={styles.event} key={event.slug}><time>{event.date}</time><div><strong>{event.eventName}</strong><p>{event.venue}</p>{event.archiveNote && <p>{event.archiveNote}</p>}</div></article>)}</section>}
+    {archive.length > 0 && <section className={`${styles.eventGroup} ${styles.archiveGroup}`}><h2>ARCHIVE</h2>{archive.map((event) => <article className={styles.event} key={event.slug}><time>{event.date}</time><div><strong>{event.eventName}</strong><p>{event.venue}</p>{event.archiveNote && <p>{event.archiveNote}</p>}{event.archiveVideoHref && <p><Link className={styles.archiveVideoLink} href={event.archiveVideoHref}>FULL LIVE VIDEO <span aria-hidden="true">↗</span></Link></p>}</div></article>)}</section>}
   </>;
 }
 
@@ -51,9 +51,28 @@ export function LiveFeature({ event }: { event: LiveEvent }) {
 export function VideoList({ videos }: { videos: Video[] }) {
   if (!videos.length) return <EmptyState>Official videos will appear here when available.</EmptyState>;
   return <div className={styles.videos}>{videos.map((video, index) => <article className={`${styles.video} ${index === 0 ? styles.videoPrimary : ""}`} key={video.slug} data-reveal style={{ "--reveal-delay": `${(index % 2) * 110}ms` } as React.CSSProperties}>
-    <a href={video.youtubeUrl} target="_blank" rel="noopener noreferrer" aria-label={`${video.title ?? "YouTube動画"}を見る（新しいタブで開く）`}>
-      <Image src={video.thumbnail} alt="" width={480} height={360} sizes={index === 0 ? "(max-width: 700px) 100vw, 58vw" : "(max-width: 700px) 100vw, 38vw"} data-reveal="photo" /><span aria-hidden="true">↗</span>
-    </a><div><span className={styles.videoIndex}>0{index + 1} / YOUTUBE</span>{video.date && <time>{video.date}</time>}{video.title && <h2>{video.title}</h2>}</div>
+    {index === 0 ? (
+      <div className={styles.videoEmbed}>
+        <iframe
+          src={`https://www.youtube-nocookie.com/embed/${video.videoId}?rel=0`}
+          title={video.title ? `Visage – ${video.title}` : "Visage YouTube動画"}
+          loading="lazy"
+          referrerPolicy="strict-origin-when-cross-origin"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          allowFullScreen
+        />
+      </div>
+    ) : (
+      <a href={video.youtubeUrl} target="_blank" rel="noopener noreferrer" aria-label={`${video.title ?? "YouTube動画"}を見る（新しいタブで開く）`}>
+        <Image src={video.thumbnail} alt="" width={480} height={360} sizes="(max-width: 700px) 100vw, 38vw" data-reveal="photo" /><span aria-hidden="true">↗</span>
+      </a>
+    )}
+    <div className={styles.videoMeta}>
+      <span className={styles.videoIndex}>0{index + 1} / YOUTUBE</span>
+      {video.date && <time>{video.date}</time>}
+      {video.title && <h2>{video.title}</h2>}
+      {index === 0 && <a className={styles.videoWatchLink} href={video.youtubeUrl} target="_blank" rel="noopener noreferrer">WATCH ON YOUTUBE <span aria-hidden="true">↗</span><span className="sr-only">（新しいタブで開く）</span></a>}
+    </div>
   </article>)}</div>;
 }
 
