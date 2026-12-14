@@ -3,6 +3,7 @@ import { performanceId } from "@/lib/tickets/catalogue";
 import { ReservationLink } from "@/components/tickets/ReservationLink";
 import Link from "next/link";
 import type { LiveEvent, NewsListItem, Release, Video } from "@/lib/site-data";
+import type { YouTubeShort } from "@/lib/youtube-shorts";
 import { EmptyState } from "@/components/ui/Editorial";
 import styles from "./content-lists.module.css";
 
@@ -74,6 +75,33 @@ export function VideoList({ videos }: { videos: Video[] }) {
       {index === 0 && <a className={styles.videoWatchLink} href={video.youtubeUrl} target="_blank" rel="noopener noreferrer">WATCH ON YOUTUBE <span aria-hidden="true">↗</span><span className="sr-only">（新しいタブで開く）</span></a>}
     </div>
   </article>)}</div>;
+}
+
+export function ShortsList({ shorts }: { shorts: YouTubeShort[] }) {
+  if (!shorts.length) return null;
+  return <div className={styles.shortsBlock}>
+    <div className={styles.shortsHead}>
+      <span>YOUTUBE SHORTS / LATEST</span>
+      <a className={styles.videoWatchLink} href="https://www.youtube.com/@Visage-b9g/shorts" target="_blank" rel="noopener noreferrer">ALL SHORTS <span aria-hidden="true">↗</span><span className="sr-only">（新しいタブで開く）</span></a>
+    </div>
+    <div className={styles.shorts}>{shorts.map((short, index) => <article className={styles.short} key={short.videoId} data-reveal style={{ "--reveal-delay": `${index * 110}ms` } as React.CSSProperties}>
+      <div className={styles.shortEmbed}>
+        <iframe
+          src={`https://www.youtube-nocookie.com/embed/${short.videoId}?rel=0`}
+          title={`Visage – ${short.title}`}
+          loading="lazy"
+          referrerPolicy="strict-origin-when-cross-origin"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          allowFullScreen
+        />
+      </div>
+      <div className={styles.videoMeta}>
+        <span className={styles.videoIndex}>SHORTS 0{index + 1}</span>
+        {short.publishedLabel && <time>{short.publishedLabel}</time>}
+        <h2>{short.title}</h2>
+      </div>
+    </article>)}</div>
+  </div>;
 }
 
 export function NewsList({ items }: { items: NewsListItem[] }) {
