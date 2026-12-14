@@ -52,6 +52,15 @@
 .videoWatchLink, .archiveVideoLink { color: var(--color-ash); font: 9px/1.5 var(--font-ui); letter-spacing: .16em; transition: color .2s ease; }
 .videoWatchLink:hover, .archiveVideoLink:hover { color: var(--color-bone); }
 .videoWatchLink:focus-visible, .archiveVideoLink:focus-visible { outline: 2px solid var(--color-bone); outline-offset: 4px; }
+.shortsBlock { margin-bottom: clamp(44px, 6vw, 80px); }
+.shortsHead { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 20px; margin-bottom: 20px; }
+.shortsHead > span { color: var(--color-ash); font: 9px/1.5 var(--font-ui); letter-spacing: .18em; }
+.shorts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(14px, 3vw, 40px); align-items: start; }
+.short { min-width: 0; }
+.shortEmbed { aspect-ratio: 9 / 16; overflow: hidden; background: var(--color-deep-black); }
+.shortEmbed iframe { display: block; width: 100%; height: 100%; border: 0; }
+.short h2 { flex-basis: 100%; margin: 0; font: 400 clamp(13px, 1.6vw, 19px)/1.4 var(--font-display); overflow-wrap: anywhere; }
+@media (max-width: 700px) { .shorts { gap: 10px; } .short h2 { font-size: 11px; } }
 .newsRow { position: relative; display: grid; grid-template-columns: minmax(110px, .4fr) minmax(70px, .3fr) minmax(0, 1fr) 20px; align-items: center; gap: 20px; min-height: 78px; border-top: 1px solid var(--color-line); }
 .newsRow::after { position: absolute; right: 0; bottom: 0; left: 0; height: 1px; background: var(--color-ash); content: ""; transform: scaleX(0); transform-origin: left; transition: transform .55s cubic-bezier(.16, 1, .3, 1); }
 .newsRow:hover::after { transform: scaleX(1); }

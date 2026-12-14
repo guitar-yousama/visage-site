@@ -7,7 +7,8 @@ import Image from "next/image";
 import type { CSSProperties } from "react";
 import { otherNewsItems, profileCopy, releases, siteAssets, socialLinks, upcomingLiveEvents, upcomingLiveNews, videos, type NewsListItem } from "@/lib/site-data";
 import { EditorialLink, EmptyState, SectionHeading } from "@/components/ui/Editorial";
-import { LiveFeature, VideoList } from "@/components/sections/ContentLists";
+import { LiveFeature, ShortsList, VideoList } from "@/components/sections/ContentLists";
+import { getLatestShorts } from "@/lib/youtube-shorts";
 import { HeroMotion } from "./HeroMotion";
 import { SadieSection } from "./SadieSection";
 import { MemberPortraits } from "./MemberPortraits";
@@ -29,7 +30,8 @@ export function Hero() {
   );
 }
 
-export function HomeSections() {
+export async function HomeSections() {
+  const latestShorts = await getLatestShorts(3);
   const featuredShow = upcomingLiveEvents[0];
   const orderedItems: NewsListItem[] = [
     ...upcomingLiveNews,
@@ -68,6 +70,7 @@ export function HomeSections() {
 
       <section className={styles.section}>
         <SectionHeading index="04" title="VIDEO" note="IMAGE / SOUND / MOTION" />
+        <ShortsList shorts={latestShorts} />
         {videos.length ? <VideoList videos={videos} /> : <EmptyState>Official video information will be announced here.</EmptyState>}
         <div className={styles.endLink}><EditorialLink href="/video">ALL VIDEOS</EditorialLink></div>
       </section>
